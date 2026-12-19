@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app'
 import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
 import { getAuth } from 'firebase/auth'
+import { isNativeApp } from './platform'
 import { initializeFirestore } from 'firebase/firestore'
 
 // Web API keys are public identifiers, not secrets. Access is enforced by
@@ -19,7 +20,7 @@ export const app = initializeApp(firebaseConfig)
 // App Check only when a site key is configured. Analytics is intentionally NOT
 // initialised: the spec forbids using health data for unnecessary analytics.
 const siteKey = import.meta.env.VITE_APPCHECK_SITE_KEY
-if (siteKey) {
+if (siteKey && !isNativeApp()) {
   initializeAppCheck(app, {
     provider: new ReCaptchaV3Provider(siteKey),
     isTokenAutoRefreshEnabled: true,

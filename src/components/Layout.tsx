@@ -3,8 +3,9 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   BarChart3, BookOpen, Bell, CalendarDays, Droplet, Heart, HeartHandshake, Home, Info, Lock, Menu,
-  Moon, Smile, Sparkles, User, X, type LucideIcon,
+  Smile, Sparkles, User, X, type LucideIcon,
 } from 'lucide-react'
+import LunaMark from './LunaMark'
 import { useData } from '../context/DataContext'
 import { useReminderRunner, useShareSync } from '../hooks'
 
@@ -34,7 +35,7 @@ function Welcome({ onDone }: { onDone: () => void }) {
     <motion.button onClick={onDone} aria-label="Continue" className="fixed inset-0 z-[60] grid place-items-center bg-ivory text-center"
       initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }}>
-        <Moon className="mx-auto text-rose" size={40} strokeWidth={1.5} />
+        <LunaMark size={72} className="mx-auto" />
         <p className="mt-5 font-display text-4xl text-charcoal">{prefs.greeting}</p>
         <p className="mt-2 text-charcoal/60">{profile?.preferredName}, a little space dedicated entirely to you.</p>
       </motion.div>
@@ -65,7 +66,7 @@ export default function Layout() {
 
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-blush bg-white/60 p-4 md:flex print:hidden">
         <div className="mb-6 flex items-center gap-2 px-3 pt-2">
-          <Moon className="text-rose" size={24} strokeWidth={1.6} />
+          <LunaMark size={30} />
           <span className="font-display text-2xl">Luna</span>
         </div>
         <nav aria-label="Main" className="flex-1 space-y-1 overflow-y-auto">

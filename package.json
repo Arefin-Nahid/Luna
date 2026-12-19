@@ -1,7 +1,7 @@
 {
   "name": "luna",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,10 +9,17 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "icons": "node scripts/make-icons.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "test:rules": "firebase emulators:exec --only firestore --project luna-rules-test \"vitest run --config vitest.rules.config.ts\""
+    "test:rules": "firebase emulators:exec --only firestore --project luna-rules-test \"vitest run --config vitest.rules.config.ts\"",
+    "electron:dev": "cross-env ELECTRON_START_URL=http://localhost:5173 electron .",
+    "electron:start": "npm run build && electron .",
+    "electron:win": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android"
   },
   "dependencies": {
+    "@capacitor/core": "^9.2.0",
     "date-fns": "^4.4.0",
     "firebase": "^13.5.1",
     "framer-motion": "^15.0.3",
@@ -24,17 +31,71 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^8.7.1",
     "@firebase/rules-unit-testing": "^5.0.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "firebase-tools": "^16.0.1",
     "oxlint": "^1.97.0",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
+  },
+  "description": "Luna: a private, caring menstrual and wellness companion",
+  "author": {
+    "name": "Luna",
+    "email": "noreply@luna.app"
+  },
+  "homepage": "https://arefin-nahid.github.io/Luna/",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.luna.wellness",
+    "productName": "Luna",
+    "copyright": "Luna",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "icon": "build/icon.ico",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Luna",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "artifactName": "Luna-Setup-${version}.exe"
   }
 }

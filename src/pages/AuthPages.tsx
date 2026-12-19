@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Moon } from 'lucide-react'
+import LunaMark from '../components/LunaMark'
+import { isNativeApp } from '../lib/platform'
 import { friendlyAuthError, useAuth } from '../context/AuthContext'
 import { Button, Field, inputCls, Notice } from '../components/ui'
 
@@ -10,7 +11,7 @@ function Shell({ title, sub, children }: { title: string; sub: string; children:
   return (
     <div className="grid min-h-screen place-items-center px-4 py-10">
       <div className="w-full max-w-md">
-        <Link to="/" className="mb-6 flex items-center justify-center gap-2"><Moon className="text-rose" strokeWidth={1.6} /><span className="font-display text-2xl">Luna</span></Link>
+        <Link to="/" className="mb-6 flex items-center justify-center gap-2"><LunaMark size={34} /><span className="font-display text-2xl">Luna</span></Link>
         <div className="rounded-3xl border border-blush bg-white/85 p-7 shadow-soft">
           <h1 className="font-display text-3xl">{title}</h1>
           <p className="mb-5 mt-1 text-sm text-charcoal/65">{sub}</p>
@@ -23,8 +24,10 @@ function Shell({ title, sub, children }: { title: string; sub: string; children:
 
 function GoogleButton({ onError }: { onError: (m: string) => void }) {
   const { google } = useAuth()
+  // Google's popup sign-in needs a normal web origin, so it is offered on the website only.
   const nav = useNavigate()
   const [busy, setBusy] = useState(false)
+  if (isNativeApp()) return null
   return (
     <Button type="button" variant="soft" className="w-full" disabled={busy}
       onClick={async () => { setBusy(true); try { await google(); nav('/app') } catch (e) { onError(friendlyAuthError(e)) } finally { setBusy(false) } }}>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.luna.wellness",
+  "appName": "Luna",
+  "webDir": "dist",
+  "backgroundColor": "#FFFAF7",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}

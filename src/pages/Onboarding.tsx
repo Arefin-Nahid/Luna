@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { Moon } from 'lucide-react'
+import LunaMark from '../components/LunaMark'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { newId, saveCycle, saveProfile, savePrefs } from '../data/repo'
@@ -101,7 +101,7 @@ export default function Onboarding() {
   return (
     <div className="grid min-h-screen place-items-center px-4 py-10">
       <div className="w-full max-w-lg">
-        <div className="mb-6 flex items-center justify-center gap-2"><Moon className="text-rose" strokeWidth={1.6} /><span className="font-display text-2xl">Luna</span></div>
+        <div className="mb-6 flex items-center justify-center gap-2"><LunaMark size={34} /><span className="font-display text-2xl">Luna</span></div>
         <div className="rounded-3xl border border-blush bg-white/85 p-7 shadow-soft">
           <div className="mb-5 flex gap-1.5" aria-label={`Step ${step + 1} of 4`}>{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-rose' : 'bg-blush'}`} />)}</div>
           <h1 className="mb-5 font-display text-3xl">{titles[step]}</h1>

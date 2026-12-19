@@ -16,6 +16,31 @@ A private, caring, scientifically cautious cycle-tracking web app. React + TypeS
 ## How the estimates work
 `src/engine/` is pure TypeScript with unit tests, separate from the UI. Cycle length = first day to first day; predictions use the median of the last ≤ 6 plausible cycles (falling back to onboarding values until ≥ 2 are recorded); ovulation = predicted next period − 14 days, shown as a range widened by observed variability; fertile window = ovulation −5 … +1 days. Everything is labelled an estimate.
 
+## Install as an app (Windows & Android)
+The same code ships as a website, a Windows desktop app (Electron) and an Android app (Capacitor). Features, Firebase data and accounts are shared across all three.
+
+**Get the installers from GitHub (recommended):**
+1. Push a version tag: `git tag v1.0.0 && git push origin v1.0.0`
+2. Open the repo's **Actions** tab → *Build Windows installer & Android APK* and wait for the green check (about 10 to 15 minutes).
+3. Downloads appear under **Releases** → `Luna-Setup-1.0.0.exe` (Windows installer, with Start-menu and **desktop shortcut**) and `Luna.apk` (Android).
+   You can also run the workflow manually (Actions → Run workflow) and download the files from the run's *Artifacts*.
+4. Android: copy `Luna.apk` to the phone, open it, and allow "install unknown apps" for your browser/file manager when asked (it is a debug-signed APK for sideloading; Play Store publishing needs your own signing key).
+
+**Or build on your own computer:**
+```bash
+npm install
+npm run electron:win      # Windows only -> release/Luna-Setup-<version>.exe
+npm run electron:start    # try the desktop app without packaging
+npm run android:sync && npm run android:open    # opens Android Studio (JDK 21 + Android SDK needed) -> Build > Build APK
+```
+Build the Windows installer on Windows (or in CI); it cannot be produced on Linux without Wine.
+
+**Native-app notes**
+- Sign in with **email and password** in the installed apps. "Continue with Google" is shown on the website only, because Google's popup login needs a normal web address.
+- Firebase App Check (reCAPTCHA) runs on the website only. If you later *enforce* App Check in Firebase, the installed apps will be refused until you add a native App Check provider, so enforce it only if you accept that.
+- The installers are unsigned, so Windows SmartScreen shows "Windows protected your PC": click **More info → Run anyway**. Removing the warning needs a paid code-signing certificate.
+- Icon: edit `build/icon.svg`, then `npm run icons` regenerates the Windows `.ico`, favicon, PWA and all Android icons and splash screens.
+
 ## Run locally
 ```bash
 npm install
@@ -28,6 +53,9 @@ npm run dev
 | `npm test` | Engine unit tests |
 | `npm run test:rules` | Firestore rules tests in the emulator (needs JDK 25+) |
 | `npm run check:links` | Verify education source URLs still resolve |
+| `npm run icons` | Regenerate every icon from `build/icon.svg` |
+| `npm run electron:win` / `electron:start` | Windows installer / run desktop app |
+| `npm run android:sync` | Rebuild web app and copy it into the Android project |
 
 ## Firebase setup (once)
 1. **Authentication → Sign-in method:** enable Email/Password and Google.
@@ -75,6 +103,7 @@ src/engine/      cycle maths, projections, insights (+ tests), no React/Firebase
 src/data/        Firestore repository functions
 src/context/     Auth and live-data providers
 src/pages/       the 18 screens      src/components/  shared UI, layout, cycle ring, log editor
+electron/        desktop shell (main + preload)   android/  Capacitor Android project   build/  icon source + installer icons
 src/content/     education articles with sources, labels, disclaimer
 firestore.rules  default-deny, owner-only, validated, partner snapshots only
 rules-test/      emulator tests for the rules
