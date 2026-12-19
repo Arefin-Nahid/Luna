@@ -5,6 +5,7 @@ import {
   BarChart3, BookOpen, Bell, CalendarDays, Droplet, Heart, HeartHandshake, Home, Info, Lock, Menu,
   Smile, Sparkles, User, X, type LucideIcon,
 } from 'lucide-react'
+import SyncStatus from './SyncStatus'
 import LunaMark from './LunaMark'
 import { useData } from '../context/DataContext'
 import { useReminderRunner, useShareSync } from '../hooks'
@@ -70,11 +71,12 @@ export default function Layout() {
         <nav aria-label="Main" className="flex-1 space-y-1 overflow-y-auto">
           {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/app'} className={linkCls}><n.icon size={18} />{n.label}</NavLink>)}
         </nav>
-        <p className="px-3 pt-3 text-xs text-charcoal/50">Your body, your rhythm, your journey.</p>
+        <div className="px-3 pt-3"><SyncStatus /></div>
       </aside>
 
       <main className="min-w-0 flex-1 px-4 pb-28 pt-6 md:px-10 md:pb-12 md:pt-10">
         <div className="mx-auto max-w-5xl">
+          <div className="mb-3 flex justify-end md:hidden print:hidden"><SyncStatus /></div>
           {error && <div role="alert" className="mb-4 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">{error}</div>}
           <Outlet />
           <p className="mt-12 text-center text-xs text-charcoal/50 print:hidden">Luna offers estimates for wellness tracking, not medical advice or contraception.</p>

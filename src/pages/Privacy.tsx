@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Download, KeyRound, Trash2 } from 'lucide-react'
+import { Download, KeyRound, Trash2, Upload } from 'lucide-react'
 import { friendlyAuthError, useAuth } from '../context/AuthContext'
-import { deleteAllUserData, exportAll } from '../data/repo'
+import { deleteAllUserData, exportAll, newId, writeImport } from '../data/repo'
+import { useData } from '../context/DataContext'
+import { planImport } from '../data/importer'
+import { todayISO } from '../engine/dates'
 import { Button, Card, Field, inputCls, Modal, Notice, PageHeader } from '../components/ui'
 
 export default function Privacy() {
   const { user, reset, reauth, removeAccount } = useAuth()
   const nav = useNavigate()
+  const { cycles, logs } = useData()
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ t: 'ok' | 'error'; s: string } | null>(null)
   const [del, setDel] = useState(false); const [pw, setPw] = useState(''); const [word, setWord] = useState('')
@@ -24,6 +28,21 @@ export default function Privacy() {
       setMsg({ t: 'ok', s: 'Your data has been downloaded.' })
     } catch { setMsg({ t: 'error', s: 'We couldn’t export your data. Please try again.' }) } finally { setBusy(false) }
   }
+  const doImport = async (file?: File) => {
+    if (!user || !file) return
+    setMsg(null)
+    if (file.size > 5_000_000) return setMsg({ t: 'error', s: 'That file is too large to be a Luna export.' })
+    let raw: unknown
+    try { raw = JSON.parse(await file.text()) } catch { return setMsg({ t: 'error', s: 'That file isn’t valid JSON.' }) }
+    const plan = planImport(raw, cycles, new Set(Object.keys(logs)), todayISO(), () => newId(user.uid, 'cycles'))
+    if (plan.problems.length) return setMsg({ t: 'error', s: plan.problems[0] })
+    setBusy(true)
+    try {
+      await writeImport(user.uid, plan.cycles, plan.logs)
+      const sk = plan.skipped.cycles + plan.skipped.logs
+      setMsg({ t: 'ok', s: `Imported ${plan.cycles.length} periods and ${plan.logs.length} daily logs.${sk ? ` Skipped ${sk} that were invalid, overlapping or already recorded; nothing existing was changed.` : ''}` })
+    } catch { setMsg({ t: 'error', s: 'We couldn’t import that file. Nothing was lost; please try again.' }) } finally { setBusy(false) }
+  }
   const doReset = async () => {
     if (!user?.email) return
     try { await reset(user.email); setMsg({ t: 'ok', s: `A password reset link was sent to ${user.email}.` }) } catch (e) { setMsg({ t: 'error', s: friendlyAuthError(e) }) }
@@ -36,7 +55,10 @@ export default function Privacy() {
       await deleteAllUserData(user.uid)
       await removeAccount()
       nav('/', { replace: true })
-    } catch (e) { setMsg({ t: 'error', s: friendlyAuthError(e) }); setBusy(false) }
+    } catch (e) {
+      setMsg({ t: 'error', s: e instanceof Error && e.message === 'delete-incomplete' ? 'Some data couldn’t be confirmed as deleted, so your account was kept. Please try again.' : friendlyAuthError(e) })
+      setBusy(false)
+    }
   }
 
   return (
@@ -46,6 +68,14 @@ export default function Privacy() {
       <div className="grid gap-5 md:grid-cols-2">
         <Card className="space-y-3"><h2 className="font-display text-xl">Your controls</h2>
           <Button variant="soft" onClick={doExport} disabled={busy}><Download size={16} />Export my data (JSON)</Button>
+          <label className="block">
+            <span className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-blush px-4 text-sm font-medium focus-within:outline focus-within:outline-2 focus-within:outline-primary">
+              <Upload size={16} />Import from a Luna export (JSON)
+            </span>
+            <input type="file" accept="application/json,.json" className="sr-only" disabled={busy}
+              onChange={(e) => { void doImport(e.target.files?.[0]); e.target.value = '' }} />
+          </label>
+          <p className="text-xs text-charcoal/65">Imports periods and daily logs only. Existing records are never overwritten.</p>
           {usesPassword && <Button variant="soft" onClick={doReset}><KeyRound size={16} />Email me a password reset link</Button>}
           <Button variant="danger" onClick={() => { setDel(true); setMsg(null) }}><Trash2 size={16} />Delete my account &amp; data</Button>
         </Card>

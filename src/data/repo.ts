@@ -1,5 +1,5 @@
 import {
-  collection, collectionGroup, deleteDoc, doc, getDocs, onSnapshot, query, setDoc, where, writeBatch,
+  collection, collectionGroup, deleteDoc, doc, getDocs, getDocsFromServer, onSnapshot, query, setDoc, where, writeBatch,
   type Unsubscribe,
 } from 'firebase/firestore'
 import { db } from '../lib/firebase'
@@ -18,11 +18,15 @@ const ref = (uid: string, name: string, id: string) => doc(db, 'users', uid, nam
 
 const SUBCOLLECTIONS = ['profile', 'cycles', 'dailyLogs', 'symptoms', 'moods', 'settings', 'reminders', 'reports', 'sharing']
 
+/** `onPending` reports whether this collection has local changes not yet confirmed by the server. */
 export function subscribe<T>(
   uid: string, name: string, map: (id: string, d: Record<string, unknown>) => T,
-  onData: (rows: T[]) => void, onError: (e: Error) => void,
+  onData: (rows: T[]) => void, onError: (e: Error) => void, onPending?: (pending: boolean) => void,
 ): Unsubscribe {
-  return onSnapshot(col(uid, name), (s) => onData(s.docs.map((d) => map(d.id, d.data()))), onError)
+  return onSnapshot(col(uid, name), { includeMetadataChanges: true }, (s) => {
+    onPending?.(s.metadata.hasPendingWrites)
+    onData(s.docs.map((d) => map(d.id, d.data())))
+  }, onError)
 }
 
 export const mapCycle = (id: string, d: Record<string, unknown>): Cycle => ({ id, ...(d as Omit<Cycle, 'id'>) })
@@ -74,6 +78,26 @@ export async function exportAll(uid: string) {
   return out
 }
 
+/** Writes validated import rows in batches. Callers must pass the output of planImport. */
+export async function writeImport(uid: string, cycles: Cycle[], logs: DailyLog[]) {
+  const ops: ((b: ReturnType<typeof writeBatch>) => void)[] = [
+    ...cycles.map((c) => (b: ReturnType<typeof writeBatch>) => { const { id, ...rest } = c; b.set(ref(uid, 'cycles', id), clean(rest)) }),
+    ...logs.map((l) => (b: ReturnType<typeof writeBatch>) => { const { date, ...rest } = l; b.set(ref(uid, 'dailyLogs', date), clean(rest)) }),
+  ]
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = writeBatch(db)
+    ops.slice(i, i + 400).forEach((f) => f(b))
+    await b.commit()
+  }
+}
+
+/** Counts remaining documents server-side-first so deletion can be verified, not assumed. */
+export async function countUserDocs(uid: string): Promise<number> {
+  let n = 0
+  for (const name of SUBCOLLECTIONS) n += (await getDocsFromServer(col(uid, name))).size
+  return n
+}
+
 /** Deletes every document in every subcollection. Call BEFORE deleting the auth user. */
 export async function deleteAllUserData(uid: string) {
   for (const name of SUBCOLLECTIONS) {
@@ -84,4 +108,5 @@ export async function deleteAllUserData(uid: string) {
       await b.commit()
     }
   }
+  if ((await countUserDocs(uid)) > 0) throw new Error('delete-incomplete')
 }

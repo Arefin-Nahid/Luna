@@ -49,6 +49,10 @@ export default function Profile() {
           <div className="flex flex-wrap gap-2" role="group" aria-label="Theme">
             {THEMES.map(([v, l]) => <Chip key={v} active={theme === v} onClick={() => pickTheme(v)}>{l}</Chip>)}
           </div>
+          <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
+            <div><p className="text-sm font-medium">Hide fertility estimates</p><p className="text-xs text-charcoal/70">Removes ovulation and fertile-window dates from the dashboard.</p></div>
+            <Toggle label="Hide fertility estimates" checked={!!prefs.hideFertility} onChange={(v) => user && savePrefs(user.uid, { ...prefs, hideFertility: v })} />
+          </div>
         </Card>
         <Card className="space-y-4">
           <Field label="Preferred name"><input className={inputCls} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} /></Field>

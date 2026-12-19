@@ -86,3 +86,37 @@ describe('validatePeriod', () => {
     expect(validatePeriod({ startDate: '2025-13-40' }, ex, undefined, today)).toBe('bad-date')
   })
 })
+
+import { planImport } from '../../data/importer'
+describe('planImport', () => {
+  let n = 0
+  const id = () => `n${n++}`
+  const file = {
+    app: 'Luna',
+    cycles: {
+      a: { startDate: '2025-01-01', endDate: '2025-01-05', flow: 'heavy' },
+      b: { startDate: '2025-01-03' },            // overlaps a
+      c: { startDate: 'nonsense' },
+      d: { startDate: '2025-02-01', flow: 'weird' },
+    },
+    dailyLogs: {
+      '2025-01-02': { symptoms: ['cramps', 5], moods: ['calm'], energy: 9, notes: 'ok' },
+      '2025-01-03': { symptoms: [], moods: [] },  // already exists
+      'bad': {},
+    },
+  }
+  it('accepts valid rows, skips bad/overlapping/existing, never overwrites', () => {
+    const p = planImport(file, [], new Set(['2025-01-03']), '2025-03-01', id)
+    expect(p.cycles.map((c) => c.startDate)).toEqual(['2025-01-01', '2025-02-01'])
+    expect(p.cycles[1].flow).toBeUndefined()
+    expect(p.skipped.cycles).toBe(2)
+    expect(p.logs).toHaveLength(1)
+    expect(p.logs[0].symptoms).toEqual(['cramps'])
+    expect(p.logs[0].energy).toBeUndefined()
+    expect(p.skipped.logs).toBe(2)
+  })
+  it('rejects non-Luna files', () => {
+    expect(planImport({ hello: 1 }, [], new Set(), '2025-03-01', id).problems).toHaveLength(1)
+    expect(planImport('x', [], new Set(), '2025-03-01', id).problems).toHaveLength(1)
+  })
+})
