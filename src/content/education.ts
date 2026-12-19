@@ -1,4 +1,4 @@
-export interface Source { label: string; url: string }
+interface Source { label: string; url: string }
 export interface Article {
   id: string
   category: 'Cycle basics' | 'Fertility' | 'Reproductive Health & Protection' | 'Care'

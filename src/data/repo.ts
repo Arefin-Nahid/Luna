@@ -7,7 +7,7 @@ import type { Cycle, DailyLog, Preferences, Profile, Reminder, Sharing } from '.
 import { DEFAULT_PREFS } from '../types'
 
 /** Firestore rejects undefined and our rules reject nulls for optional fields: drop both. */
-export function clean<T extends object>(o: T): T {
+function clean<T extends object>(o: T): T {
   return Object.fromEntries(
     Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ''),
   ) as T
@@ -16,7 +16,7 @@ export function clean<T extends object>(o: T): T {
 const col = (uid: string, name: string) => collection(db, 'users', uid, name)
 const ref = (uid: string, name: string, id: string) => doc(db, 'users', uid, name, id)
 
-export const SUBCOLLECTIONS = ['profile', 'cycles', 'dailyLogs', 'symptoms', 'moods', 'settings', 'reminders', 'reports', 'sharing']
+const SUBCOLLECTIONS = ['profile', 'cycles', 'dailyLogs', 'symptoms', 'moods', 'settings', 'reminders', 'reports', 'sharing']
 
 export function subscribe<T>(
   uid: string, name: string, map: (id: string, d: Record<string, unknown>) => T,

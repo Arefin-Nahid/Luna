@@ -1,48 +1,36 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+release/
+
+# Secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+serviceAccount*.json
+
 # Logs
 logs
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.firebase/
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# Editors and OS
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?
-.env.local
 
-# Secrets / local config (never commit)
-.env
-.env.*
-!.env.example
-*.pem
-serviceAccount*.json
-# Firebase tooling
-.firebase/
-firebase-debug.log*
-firestore-debug.log
-ui-debug.log
-
-# Build outputs
-release/
-android/app/build/
-android/build/
+# Android build artefacts
 android/.gradle/
+android/build/
+android/app/build/
 android/local.properties
+android/capacitor-cordova-android-plugins/
 android/app/src/main/assets/public/
 android/app/src/main/assets/capacitor.config.json
 android/app/src/main/assets/capacitor.plugins.json
-android/capacitor-cordova-android-plugins/

@@ -2,7 +2,7 @@ import { addDays, diffDays, type ISODate } from './dates'
 
 export interface PeriodRecord { id?: string; startDate: ISODate; endDate?: ISODate }
 export type Phase = 'menstrual' | 'follicular' | 'ovulation' | 'luteal'
-export type Confidence = 'low' | 'moderate' | 'good'
+type Confidence = 'low' | 'moderate' | 'good'
 
 export interface Defaults { cycleLength: number; periodLength: number }
 export const FALLBACK: Defaults = { cycleLength: 28, periodLength: 5 }
@@ -25,7 +25,7 @@ export interface CycleStats {
   max: number | null
 }
 
-export function cycleLengths(periods: PeriodRecord[]): number[] {
+function cycleLengths(periods: PeriodRecord[]): number[] {
   const s = sortPeriods(periods)
   const out: number[] = []
   for (let i = 1; i < s.length; i++) {

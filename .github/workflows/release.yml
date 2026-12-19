@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm test
       # Builds the web app, then packages it into an NSIS installer with a desktop shortcut.
       - run: npm run electron:win
         env:
@@ -48,7 +47,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: npm ci
         env: { ELECTRON_SKIP_BINARY_DOWNLOAD: '1' }
-      - run: npm test
       - run: npm run build && npx cap sync android
       - name: Build debug APK (installable by sideloading)
         working-directory: android

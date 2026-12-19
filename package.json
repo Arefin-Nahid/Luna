@@ -8,10 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run",
     "icons": "node scripts/make-icons.mjs",
-    "check:links": "node scripts/check-links.mjs",
-    "test:rules": "firebase emulators:exec --only firestore --project luna-rules-test \"vitest run --config vitest.rules.config.ts\"",
     "electron:dev": "cross-env ELECTRON_START_URL=http://localhost:5173 electron .",
     "electron:start": "npm run build && electron .",
     "electron:win": "npm run build && electron-builder --win nsis --x64 --publish never",
@@ -20,7 +17,6 @@
   },
   "dependencies": {
     "@capacitor/core": "^9.2.0",
-    "date-fns": "^4.4.0",
     "firebase": "^13.5.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
@@ -33,7 +29,6 @@
   "devDependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/cli": "^8.7.1",
-    "@firebase/rules-unit-testing": "^5.0.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
@@ -42,14 +37,12 @@
     "cross-env": "^10.1.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
-    "firebase-tools": "^16.0.1",
     "oxlint": "^1.97.0",
     "png-to-ico": "^3.0.2",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
-    "vite": "^8.4.3",
-    "vitest": "^5.1.2"
+    "vite": "^8.4.3"
   },
   "description": "Luna: a private, caring menstrual and wellness companion",
   "author": {

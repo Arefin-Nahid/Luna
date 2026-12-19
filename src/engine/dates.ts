@@ -3,11 +3,11 @@
 export type ISODate = string
 const MS = 86_400_000
 
-export const toDayNumber = (d: ISODate): number => {
+const toDayNumber = (d: ISODate): number => {
   const [y, m, day] = d.split('-').map(Number)
   return Math.round(Date.UTC(y, m - 1, day) / MS)
 }
-export const fromDayNumber = (n: number): ISODate =>
+const fromDayNumber = (n: number): ISODate =>
   new Date(n * MS).toISOString().slice(0, 10)
 export const addDays = (d: ISODate, n: number): ISODate => fromDayNumber(toDayNumber(d) + n)
 export const diffDays = (a: ISODate, b: ISODate): number => toDayNumber(a) - toDayNumber(b)

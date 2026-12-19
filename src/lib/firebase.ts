@@ -15,7 +15,7 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-export const app = initializeApp(firebaseConfig)
+const app = initializeApp(firebaseConfig)
 
 // App Check only when a site key is configured. Analytics is intentionally NOT
 // initialised: the spec forbids using health data for unnecessary analytics.

@@ -14,7 +14,7 @@ A private, caring, scientifically cautious cycle-tracking web app. React + TypeS
 - Data export (JSON), full account and data deletion
 
 ## How the estimates work
-`src/engine/` is pure TypeScript with unit tests, separate from the UI. Cycle length = first day to first day; predictions use the median of the last ≤ 6 plausible cycles (falling back to onboarding values until ≥ 2 are recorded); ovulation = predicted next period − 14 days, shown as a range widened by observed variability; fertile window = ovulation −5 … +1 days. Everything is labelled an estimate.
+`src/engine/` is pure TypeScript, separate from the UI. Cycle length = first day to first day; predictions use the median of the last ≤ 6 plausible cycles (falling back to onboarding values until ≥ 2 are recorded); ovulation = predicted next period − 14 days, shown as a range widened by observed variability; fertile window = ovulation −5 … +1 days. Everything is labelled an estimate.
 
 ## Install as an app (Windows & Android)
 The same code ships as a website, a Windows desktop app (Electron) and an Android app (Capacitor). Features, Firebase data and accounts are shared across all three.
@@ -50,9 +50,6 @@ npm run dev
 | Script | Purpose |
 |---|---|
 | `npm run dev` / `build` / `preview` | Vite |
-| `npm test` | Engine unit tests |
-| `npm run test:rules` | Firestore rules tests in the emulator (needs JDK 25+) |
-| `npm run check:links` | Verify education source URLs still resolve |
 | `npm run icons` | Regenerate every icon from `build/icon.svg` |
 | `npm run electron:win` / `electron:start` | Windows installer / run desktop app |
 | `npm run android:sync` | Rebuild web app and copy it into the Android project |
@@ -99,14 +96,13 @@ npm run build && npx firebase deploy --only hosting --project <your-project-id>
 
 ## Project structure
 ```
-src/engine/      cycle maths, projections, insights (+ tests), no React/Firebase
+src/engine/      cycle maths, projections, insights; no React/Firebase
 src/data/        Firestore repository functions
 src/context/     Auth and live-data providers
 src/pages/       the 18 screens      src/components/  shared UI, layout, cycle ring, log editor
 electron/        desktop shell (main + preload)   android/  Capacitor Android project   build/  icon source + installer icons
 src/content/     education articles with sources, labels, disclaimer
 firestore.rules  default-deny, owner-only, validated, partner snapshots only
-rules-test/      emulator tests for the rules
 ```
 
 ## Data model
@@ -114,5 +110,5 @@ rules-test/      emulator tests for the rules
 
 ## Known limits
 - Reminders fire only while the app is open (background push needs Firebase Cloud Messaging and a server).
-- Education content cites WHO, ACOG, NHS and CDC; run `npm run check:links` and have a clinician review before wider release.
+- Education content cites WHO, ACOG, NHS and CDC. Please re-verify the source links and have a clinician review before wider release.
 - Minimum age is 18 (`MIN_AGE` in `src/content/labels.ts`).

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   BarChart3, BookOpen, Bell, CalendarDays, Droplet, Heart, HeartHandshake, Home, Info, Lock, Menu,
@@ -45,7 +45,6 @@ function Welcome({ onDone }: { onDone: () => void }) {
 
 export default function Layout() {
   const { prefs, error } = useData()
-  const loc = useLocation()
   const [more, setMore] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [welcome, setWelcome] = useState(() => {
@@ -54,7 +53,6 @@ export default function Layout() {
   const showToast = useCallback((m: string) => setToast(m), [])
   useReminderRunner(showToast)
   useShareSync()
-  useEffect(() => setMore(false), [loc.pathname])
   const doneWelcome = useCallback(() => {
     try { sessionStorage.setItem('luna-welcomed', '1') } catch { /* ignore */ }
     setWelcome(false)
@@ -100,7 +98,7 @@ export default function Layout() {
               <div className="mb-3 flex items-center justify-between"><span className="font-display text-xl">More</span>
                 <button aria-label="Close menu" onClick={() => setMore(false)} className="grid h-10 w-10 place-items-center"><X /></button></div>
               <div className="grid grid-cols-2 gap-2">
-                {NAV.filter((n) => !n.mobile).map((n) => <NavLink key={n.to} to={n.to} className={linkCls}><n.icon size={18} />{n.label}</NavLink>)}
+                {NAV.filter((n) => !n.mobile).map((n) => <NavLink key={n.to} to={n.to} className={linkCls} onClick={() => setMore(false)}><n.icon size={18} />{n.label}</NavLink>)}
               </div>
             </motion.div>
           </motion.div>
