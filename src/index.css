@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-rose: #D98C9A;
+  --color-blush: #F7E7EA;
+  --color-ivory: #FFFAF7;
+  --color-lavender: #B8A6D9;
+  --color-charcoal: #38323A;
+  --color-sage: #A9BFA8;
+  --color-champagne: #E8D4B5;
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --shadow-soft: 0 8px 30px -12px rgba(56, 50, 58, 0.18);
+  --radius-card: 1.5rem;
+}
+
+body { background: var(--color-ivory); color: var(--color-charcoal); font-family: var(--font-sans); }
