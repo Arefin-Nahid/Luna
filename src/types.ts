@@ -42,8 +42,6 @@ export interface Preferences {
   language: Lang
   customSymptoms: string[]
   customMoods: string[]
-  /** Hide ovulation and fertile-window estimates from the dashboard. */
-  hideFertility?: boolean
 }
 
 export type ReminderType = 'period' | 'daily' | 'checkin' | 'note'

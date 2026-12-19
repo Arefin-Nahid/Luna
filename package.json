@@ -13,12 +13,10 @@
     "electron:start": "npm run build && electron .",
     "electron:win": "npm run build && electron-builder --win nsis --x64 --publish never",
     "android:sync": "npm run build && cap sync android",
-    "android:open": "cap open android",
-    "test": "vitest run"
+    "android:open": "cap open android"
   },
   "dependencies": {
     "@capacitor/core": "^9.2.0",
-    "@fontsource-variable/dm-sans": "^5.3.1",
     "firebase": "^13.5.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
@@ -44,8 +42,7 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
-    "vite": "^8.4.3",
-    "vitest": "^5.1.2"
+    "vite": "^8.4.3"
   },
   "description": "Luna: a private, caring menstrual and wellness companion",
   "author": {

@@ -33,11 +33,11 @@ export default function CycleRing({ cycleLength, periodLength, ovulationDay, cyc
           )
         })}
       </g>
-      <motion.circle cx={110 + R * Math.cos(angle)} cy={110 + R * Math.sin(angle)} r="9" fill="var(--surface)" stroke="var(--text)" strokeWidth="2.5"
+      <motion.circle cx={110 + R * Math.cos(angle)} cy={110 + R * Math.sin(angle)} r="9" fill="#fff" stroke="#38323A" strokeWidth="2.5"
         initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.7 }} />
-      <text x="110" y="100" textAnchor="middle" className="fill-charcoal/70" fontSize="11">Cycle day</text>
+      <text x="110" y="100" textAnchor="middle" className="fill-charcoal/60" fontSize="11">Cycle day</text>
       <text x="110" y="132" textAnchor="middle" fontSize="38" className="fill-charcoal" style={{ fontFamily: 'Playfair Display, serif' }}>{cycleDay}</text>
-      <text x="110" y="150" textAnchor="middle" className="fill-charcoal/70" fontSize="10">estimated</text>
+      <text x="110" y="150" textAnchor="middle" className="fill-charcoal/60" fontSize="10">estimated</text>
     </svg>
   )
 }

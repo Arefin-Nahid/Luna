@@ -33,7 +33,7 @@ export const PHASE_INFO = {
 } as const
 
 export const PHASE_COLORS = {
-  menstrual: 'var(--ph-menstrual)', follicular: 'var(--ph-follicular)', ovulation: 'var(--ph-ovulation)', luteal: 'var(--ph-luteal)',
+  menstrual: '#D98C9A', follicular: '#E8D4B5', ovulation: '#B8A6D9', luteal: '#A9BFA8',
 } as const
 
 /** Supportive, non-prescriptive messages. None assume a given symptom. */

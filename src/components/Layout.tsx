@@ -5,7 +5,6 @@ import {
   BarChart3, BookOpen, Bell, CalendarDays, Droplet, Heart, HeartHandshake, Home, Info, Lock, Menu,
   Smile, Sparkles, User, X, type LucideIcon,
 } from 'lucide-react'
-import SyncStatus from './SyncStatus'
 import LunaMark from './LunaMark'
 import { useData } from '../context/DataContext'
 import { useReminderRunner, useShareSync } from '../hooks'
@@ -27,7 +26,7 @@ const NAV: { to: string; label: string; icon: LucideIcon; mobile?: boolean }[] =
 ]
 
 const linkCls = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm transition ${isActive ? 'bg-blush font-medium text-charcoal' : 'text-charcoal/70 hover:bg-blush/50'}`
+  `flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm transition ${isActive ? 'bg-blush font-medium text-charcoal' : 'text-charcoal/70 hover:bg-blush/50'}`
 
 function Welcome({ onDone }: { onDone: () => void }) {
   const { profile, prefs } = useData()
@@ -63,7 +62,7 @@ export default function Layout() {
     <div className="min-h-screen md:flex">
       <AnimatePresence>{welcome && prefs.welcomeScreen && <Welcome onDone={doneWelcome} />}</AnimatePresence>
 
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface/60 p-4 md:flex print:hidden">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-blush bg-white/60 p-4 md:flex print:hidden">
         <div className="mb-6 flex items-center gap-2 px-3 pt-2">
           <LunaMark size={30} />
           <span className="font-display text-2xl">Luna</span>
@@ -71,26 +70,25 @@ export default function Layout() {
         <nav aria-label="Main" className="flex-1 space-y-1 overflow-y-auto">
           {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/app'} className={linkCls}><n.icon size={18} />{n.label}</NavLink>)}
         </nav>
-        <div className="px-3 pt-3"><SyncStatus /></div>
+        <p className="px-3 pt-3 text-xs text-charcoal/50">Your body, your rhythm, your journey.</p>
       </aside>
 
       <main className="min-w-0 flex-1 px-4 pb-28 pt-6 md:px-10 md:pb-12 md:pt-10">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-3 flex justify-end md:hidden print:hidden"><SyncStatus /></div>
-          {error && <div role="alert" className="mb-4 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger-ink">{error}</div>}
+          {error && <div role="alert" className="mb-4 rounded-2xl bg-[#f8dde1] px-4 py-3 text-sm text-[#7d2a38]">{error}</div>}
           <Outlet />
           <p className="mt-12 text-center text-xs text-charcoal/50 print:hidden">Luna offers estimates for wellness tracking, not medical advice or contraception.</p>
         </div>
       </main>
 
-      <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-ivory/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden">
+      <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-blush bg-ivory/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden">
         {NAV.filter((n) => n.mobile).map((n) => (
           <NavLink key={n.to} to={n.to} end={n.to === '/app'}
-            className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs ${isActive ? 'text-primary' : 'text-charcoal/60'}`}>
+            className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] ${isActive ? 'text-rose' : 'text-charcoal/60'}`}>
             <n.icon size={21} />{n.label}
           </NavLink>
         ))}
-        <button onClick={() => setMore(true)} className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs text-charcoal/60"><Menu size={21} />More</button>
+        <button onClick={() => setMore(true)} className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] text-charcoal/60"><Menu size={21} />More</button>
       </nav>
 
       <AnimatePresence>
@@ -109,7 +107,7 @@ export default function Layout() {
 
       <AnimatePresence>
         {toast && (
-          <motion.div role="status" className="fixed inset-x-4 top-4 z-[70] mx-auto flex max-w-sm items-center justify-between gap-3 rounded-xl bg-charcoal px-4 py-3 text-sm text-ivory shadow-soft"
+          <motion.div role="status" className="fixed inset-x-4 top-4 z-[70] mx-auto flex max-w-sm items-center justify-between gap-3 rounded-2xl bg-charcoal px-4 py-3 text-sm text-white shadow-soft"
             initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }}>
             <span>{toast}</span><button onClick={() => setToast(null)} aria-label="Dismiss"><X size={16} /></button>
           </motion.div>

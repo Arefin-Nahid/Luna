@@ -2,7 +2,7 @@ import { initializeApp } from 'firebase/app'
 import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
 import { getAuth } from 'firebase/auth'
 import { isNativeApp } from './platform'
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, type Firestore } from 'firebase/firestore'
+import { initializeFirestore } from 'firebase/firestore'
 
 // Web API keys are public identifiers, not secrets. Access is enforced by
 // Firestore Security Rules + App Check, never by hiding this config.
@@ -28,20 +28,4 @@ if (siteKey && !isNativeApp()) {
 }
 
 export const auth = getAuth(app)
-
-/**
- * Offline-first: reads and writes use an IndexedDB cache (shared across tabs)
- * and sync when the connection returns. If the browser can't provide storage
- * (private mode, some webviews) we fall back to memory-only, which still works online.
- */
-function createDb(): Firestore {
-  try {
-    return initializeFirestore(app, {
-      ignoreUndefinedProperties: true,
-      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
-    })
-  } catch {
-    return initializeFirestore(app, { ignoreUndefinedProperties: true })
-  }
-}
-export const db = createDb()
+export const db = initializeFirestore(app, { ignoreUndefinedProperties: true })

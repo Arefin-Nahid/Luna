@@ -11,7 +11,7 @@ const isWindows = /Windows/i.test(ua)
 export default function InstallApp({ className = '' }: { className?: string }) {
   const { canInstall, installed, install } = useInstallPrompt()
   if (installed) return null
-  const link = 'inline-flex items-center gap-1 text-primary underline'
+  const link = 'inline-flex items-center gap-1 text-rose underline'
   return (
     <div className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-1 ${className}`}>
       {canInstall && <button onClick={install} className={`${link} font-medium`}><Smartphone size={14} />Install Luna on this device</button>}
