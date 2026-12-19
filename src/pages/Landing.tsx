@@ -27,7 +27,7 @@ export default function Landing() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs uppercase tracking-[0.25em] text-lavender sm:text-sm">Your body, your rhythm, your journey</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
             className="mx-auto mt-3 max-w-4xl text-balance font-display text-4xl leading-[1.1] sm:text-5xl lg:mt-[1.5vh] lg:text-[clamp(2.25rem,7.8vh,5rem)]">
-            A little space dedicated <span className="text-rose">entirely to you</span>.
+            A little space dedicated <span className="text-primary">entirely to you</span>.
           </motion.h1>
           <p className="mx-auto mt-3 max-w-xl text-base text-charcoal/70 lg:mt-[2vh] lg:text-[clamp(0.9rem,2.5vh,1.25rem)]">
             Luna is a calm, caring companion for understanding your cycle, informed by established medical guidance and built around your privacy.
@@ -40,8 +40,8 @@ export default function Landing() {
 
         <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4" aria-label="Features">
           {features.map((f) => (
-            <div key={f.title} className="rounded-3xl border border-blush bg-white/70 p-4 shadow-soft lg:p-[clamp(0.9rem,2.6vh,1.75rem)]">
-              <f.icon className="text-rose" strokeWidth={1.5} size={22} />
+            <div key={f.title} className="rounded-2xl border border-line bg-surface/70 p-4 shadow-soft lg:p-[clamp(0.9rem,2.6vh,1.75rem)]">
+              <f.icon className="text-primary" strokeWidth={1.5} size={22} />
               <h2 className="mt-2 font-display text-lg lg:text-[clamp(1rem,2.8vh,1.4rem)]">{f.title}</h2>
               <p className="mt-1 text-sm leading-snug text-charcoal/70 lg:text-[clamp(0.75rem,2vh,1rem)]">{f.text}</p>
             </div>
@@ -49,7 +49,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="shrink-0 px-5 py-3 text-center text-[11px] leading-snug text-charcoal/60 lg:py-[1.5vh]">
+      <footer className="shrink-0 px-5 py-3 text-center text-xs leading-snug text-charcoal/60 lg:py-[1.5vh]">
         <p className="mx-auto max-w-3xl">{MEDICAL_DISCLAIMER}</p>
         <InstallApp className="mt-1.5 text-xs" />
       </footer>

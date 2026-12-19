@@ -74,7 +74,7 @@ export default function Onboarding() {
     <div key="0" className="space-y-4">
       <Field label="What should Luna call you?"><input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoFocus /></Field>
       <Field label="Date of birth (optional if you confirm below)" hint="Only used to confirm eligibility."><input className={inputCls} type="date" max={today} value={dob} onChange={(e) => setDob(e.target.value)} /></Field>
-      <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1 h-5 w-5 accent-[#D98C9A]" checked={adult} onChange={(e) => setAdult(e.target.checked)} />I confirm I am {MIN_AGE} or older.</label>
+      <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1 h-5 w-5 accent-primary" checked={adult} onChange={(e) => setAdult(e.target.checked)} />I confirm I am {MIN_AGE} or older.</label>
     </div>,
     <div key="1" className="space-y-4">
       <Notice>All of this is optional, and you can change it any time. Luna refines its estimates from what you log.</Notice>
@@ -93,7 +93,7 @@ export default function Onboarding() {
     <div key="3" className="space-y-4">
       <Field label="Your greeting" hint="Shown on your dashboard. Make it yours."><input className={inputCls} value={greeting} onChange={(e) => setGreeting(e.target.value)} maxLength={60} /></Field>
       <Notice tone="warn">{MEDICAL_DISCLAIMER}</Notice>
-      <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1 h-5 w-5 accent-[#D98C9A]" checked={ack} onChange={(e) => setAck(e.target.checked)} />I understand Luna gives estimates and is not a medical tool or contraception.</label>
+      <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1 h-5 w-5 accent-primary" checked={ack} onChange={(e) => setAck(e.target.checked)} />I understand Luna gives estimates and is not a medical tool or contraception.</label>
     </div>,
   ]
   const titles = ['Let\u2019s start with you', 'Your cycle so far', 'A few preferences', 'One last thing']
@@ -102,8 +102,8 @@ export default function Onboarding() {
     <div className="grid min-h-screen place-items-center px-4 py-10">
       <div className="w-full max-w-lg">
         <div className="mb-6 flex items-center justify-center gap-2"><LunaMark size={34} /><span className="font-display text-2xl">Luna</span></div>
-        <div className="rounded-3xl border border-blush bg-white/85 p-7 shadow-soft">
-          <div className="mb-5 flex gap-1.5" aria-label={`Step ${step + 1} of 4`}>{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-rose' : 'bg-blush'}`} />)}</div>
+        <div className="rounded-2xl border border-line bg-surface/85 p-7 shadow-soft">
+          <div className="mb-5 flex gap-1.5" aria-label={`Step ${step + 1} of 4`}>{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-primary' : 'bg-blush'}`} />)}</div>
           <h1 className="mb-5 font-display text-3xl">{titles[step]}</h1>
           {steps[step]}
           {err && <div className="mt-4"><Notice tone="error">{err}</Notice></div>}

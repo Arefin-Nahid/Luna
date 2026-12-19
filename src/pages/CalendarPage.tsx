@@ -3,10 +3,11 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { newId, saveCycle } from '../data/repo'
+import { PERIOD_ISSUE_TEXT, validatePeriod } from '../engine/validate'
 import { useToday } from '../hooks'
 import LogEditor from '../components/LogEditor'
 import { Button, Card, Modal, Notice, PageHeader } from '../components/ui'
-import { addDays, diffDays, formatDate } from '../engine/dates'
+import { addDays, formatDate } from '../engine/dates'
 import { averagePeriodLength, projectCycles, sortPeriods } from '../engine/cycle'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -49,7 +50,8 @@ export default function CalendarPage() {
 
   const startHere = async (d: string) => {
     if (!user) return
-    if (cycles.some((c) => c.startDate === d)) return setMsg('A period start is already recorded for this day.')
+    const issue = validatePeriod({ startDate: d }, cycles, undefined, today)
+    if (issue) return setMsg(PERIOD_ISSUE_TEXT[issue])
     await saveCycle(user.uid, { id: newId(user.uid, 'cycles'), startDate: d })
     setMsg('Period start recorded.')
   }
@@ -58,7 +60,8 @@ export default function CalendarPage() {
     const c = sortPeriods(periods).filter((p) => p.startDate <= d).pop()
     const full = cycles.find((x) => x.id === c?.id)
     if (!full) return setMsg('Record a period start before this day first.')
-    if (diffDays(d, full.startDate) > 13) return setMsg('That would make the period longer than 14 days. Please check the dates in Period history.')
+    const issue = validatePeriod({ startDate: full.startDate, endDate: d }, cycles, full.id, today)
+    if (issue) return setMsg(PERIOD_ISSUE_TEXT[issue])
     await saveCycle(user.uid, { ...full, endDate: d })
     setMsg('Period end recorded.')
   }
@@ -71,7 +74,7 @@ export default function CalendarPage() {
         <div className="mb-4 flex items-center justify-between">
           <Button variant="ghost" aria-label="Previous month" onClick={() => go(-1)}><ChevronLeft /></Button>
           <div className="text-center"><h2 className="font-display text-2xl">{new Date(ym.y, ym.m, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h2>
-            <button className="text-xs text-rose underline" onClick={() => setYm({ y: +today.slice(0, 4), m: +today.slice(5, 7) - 1 })}>Today</button></div>
+            <button className="text-xs text-primary underline" onClick={() => setYm({ y: +today.slice(0, 4), m: +today.slice(5, 7) - 1 })}>Today</button></div>
           <Button variant="ghost" aria-label="Next month" onClick={() => go(1)}><ChevronRight /></Button>
         </div>
         <div className="grid grid-cols-7 gap-1 text-center text-xs text-charcoal/55">{DOW.map((d) => <div key={d} className="py-1">{d}</div>)}</div>
@@ -79,11 +82,11 @@ export default function CalendarPage() {
           {cells.map((d, i) => {
             if (!d) return <div key={i} />
             const x = info(d)
-            const cls = x.period ? 'bg-rose text-white' : x.spotting ? 'bg-rose/40' : x.predicted ? 'border-2 border-dashed border-rose bg-blush/60' : x.fertile ? 'bg-lavender/25' : 'bg-white'
+            const cls = x.period ? 'bg-period text-on-period font-medium' : x.spotting ? 'bg-period/35' : x.predicted ? 'border-2 border-dashed border-period bg-period/10' : x.fertile ? 'bg-[var(--ph-ovulation)]/15' : 'bg-surface'
             return (
               <button key={d} onClick={() => { setSel(d); setMsg('') }}
                 aria-label={`${formatDate(d, { weekday: 'long', day: 'numeric', month: 'long' })}${x.period ? ', period' : ''}${x.predicted ? ', estimated period' : ''}${x.fertile ? ', estimated fertile window' : ''}${x.ovulation ? ', estimated ovulation' : ''}`}
-                className={`relative flex aspect-square md:aspect-[5/4] flex-col items-center justify-center rounded-2xl text-sm transition hover:ring-2 hover:ring-lavender focus-visible:outline-2 focus-visible:outline-lavender ${cls} ${d === today ? 'ring-2 ring-charcoal' : ''}`}>
+                className={`relative flex aspect-square md:aspect-[5/4] flex-col items-center justify-center rounded-xl text-sm transition hover:ring-2 hover:ring-lavender focus-visible:outline-2 focus-visible:outline-lavender ${cls} ${d === today ? 'ring-2 ring-charcoal' : ''}`}>
                 {d.slice(8).replace(/^0/, '')}
                 {x.ovulation && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-lavender ring-2 ring-white" />}
                 <span className="absolute bottom-1 flex gap-0.5">
@@ -96,8 +99,8 @@ export default function CalendarPage() {
           })}
         </div>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-charcoal/75" aria-label="Legend">
-          <li className="flex items-center gap-2"><i className="h-4 w-4 rounded bg-rose" />Period (logged)</li>
-          <li className="flex items-center gap-2"><i className="h-4 w-4 rounded border-2 border-dashed border-rose bg-blush/60" />Estimated period</li>
+          <li className="flex items-center gap-2"><i className="h-4 w-4 rounded bg-primary" />Period (logged)</li>
+          <li className="flex items-center gap-2"><i className="h-4 w-4 rounded border-2 border-dashed border-primary bg-blush/60" />Estimated period</li>
           <li className="flex items-center gap-2"><i className="h-4 w-4 rounded bg-lavender/25" />Estimated fertile window</li>
           <li className="flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-lavender" />Estimated ovulation</li>
           <li className="flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-charcoal/60" />Symptoms</li>

@@ -1,17 +1,83 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap');
 @import 'tailwindcss';
 
-@theme {
-  --color-rose: #D98C9A;
-  --color-blush: #F7E7EA;
-  --color-ivory: #FFFAF7;
-  --color-lavender: #B8A6D9;
-  --color-charcoal: #38323A;
-  --color-sage: #A9BFA8;
-  --color-champagne: #E8D4B5;
-  --font-display: 'Playfair Display', serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --shadow-soft: 0 8px 30px -12px rgba(56, 50, 58, 0.18);
+/* Design tokens. Light is the default; `.dark` (set on <html> by src/lib/theme.ts) swaps every value. */
+:root {
+  --bg: #faf8fc;
+  --surface: #ffffff;
+  --tint: #f1ebf8;
+  --line: #e4dcec;
+  --text: #292536;
+  --primary: #7c5fab;
+  --primary-fg: #ffffff;
+  --lavender: #b9a3dd;
+  --period: #bc4e69;
+  --on-period: #ffffff;
+  --sage: #a9c4a8;
+  --champagne: #e9d7b0;
+  --danger: #b4405a;
+  --danger-soft: #f9e1e6;
+  --danger-ink: #7d2335;
+  --ph-menstrual: #c9607a;
+  --ph-follicular: #d4a95a;
+  --ph-ovulation: #4f9bab;
+  --ph-luteal: #8f7ac4;
+  --shadow: 0 1px 2px rgb(41 37 54 / 0.05), 0 6px 18px -8px rgb(41 37 54 / 0.12);
+  color-scheme: light;
+}
+.dark {
+  --bg: #16131c;
+  --surface: #201b29;
+  --tint: #2a2335;
+  --line: #3a3248;
+  --text: #ede9f5;
+  --primary: #b59ae6;
+  --primary-fg: #1a1422;
+  --lavender: #8e78be;
+  --period: #e88aa0;
+  --on-period: #1a1422;
+  --sage: #6f8f6e;
+  --champagne: #8a7545;
+  --danger: #e0707f;
+  --danger-soft: #3b1f27;
+  --danger-ink: #f3b6bf;
+  --ph-menstrual: #e88aa0;
+  --ph-follicular: #dcb56c;
+  --ph-ovulation: #6dbccb;
+  --ph-luteal: #a994dd;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
 }
 
-body { background: var(--color-ivory); color: var(--color-charcoal); font-family: var(--font-sans); }
+@theme inline {
+  --color-ivory: var(--bg);
+  --color-surface: var(--surface);
+  --color-blush: var(--tint);
+  --color-line: var(--line);
+  --color-charcoal: var(--text);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-lavender: var(--lavender);
+  --color-period: var(--period);
+  --color-on-period: var(--on-period);
+  --color-sage: var(--sage);
+  --color-champagne: var(--champagne);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
+  --font-sans: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow-soft: var(--shadow);
+}
+
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; overflow-wrap: anywhere; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+::selection { background: var(--lavender); color: #1a1422; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+  :root, .dark { --bg: #fff; --surface: #fff; --text: #111; --line: #ccc; --tint: #f4f4f4; }
+}

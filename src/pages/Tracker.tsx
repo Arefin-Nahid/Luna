@@ -44,7 +44,7 @@ function Tracker({ kind }: { kind: 'symptoms' | 'moods' }) {
           <Card>
             <h2 className="font-display text-xl">Patterns</h2>
             {insights.length ? (
-              <ul className="mt-3 space-y-2 text-sm">{insights.map((i) => <li key={i.id} className="rounded-2xl bg-lavender/20 p-3">
+              <ul className="mt-3 space-y-2 text-sm">{insights.map((i) => <li key={i.id} className="rounded-xl bg-lavender/20 p-3">
                 <strong>{labelOf(i.id)}</strong> was logged in the 5 days before {i.supporting} of your last {i.total} periods.</li>)}</ul>
             ) : <p className="mt-2 text-sm text-charcoal/65">Luna only shares a pattern once your logs clearly support it, which takes at least three periods with logs around them. Keep logging, and don’t worry about gaps.</p>}
             <p className="mt-3 text-xs text-charcoal/55">These describe what you logged. They are not a diagnosis. If something worries you, <Link to="/app/learn" className="underline">see when to seek advice</Link>.</p>
@@ -54,7 +54,7 @@ function Tracker({ kind }: { kind: 'symptoms' | 'moods' }) {
             {freq.rows.length ? (
               <ul className="mt-3 space-y-2 text-sm">{freq.rows.slice(0, 6).map(([k, n]) => (
                 <li key={k}><div className="flex justify-between"><span>{labelOf(k)}</span><span className="text-charcoal/60">{n} of {freq.days} logged days</span></div>
-                  <div className="mt-1 h-2 rounded-full bg-blush"><div className="h-2 rounded-full bg-rose" style={{ width: `${(n / freq.days) * 100}%` }} /></div></li>))}</ul>
+                  <div className="mt-1 h-2 rounded-full bg-blush"><div className="h-2 rounded-full bg-primary" style={{ width: `${(n / freq.days) * 100}%` }} /></div></li>))}</ul>
             ) : <p className="mt-2 text-sm text-charcoal/65">Nothing logged yet.</p>}
           </Card>
           {recent.length > 0 && <Card><h2 className="font-display text-xl">Recent entries</h2>

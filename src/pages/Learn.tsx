@@ -24,10 +24,10 @@ export default function Learn() {
                 <h2 className="mt-1 font-display text-xl">{a.title}</h2>
                 <p className="mt-1 text-sm text-charcoal/65">{a.summary}</p>
               </summary>
-              <div className="space-y-3 border-t border-blush p-5 text-sm leading-relaxed text-charcoal/85">
+              <div className="space-y-3 border-t border-line p-5 text-sm leading-relaxed text-charcoal/85">
                 {a.body.map((p, i) => <p key={i}>{p}</p>)}
                 <div className="pt-2"><p className="mb-1 text-xs font-medium text-charcoal/60">Sources</p>
-                  <ul className="space-y-1">{a.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-rose underline">{s.label}<ExternalLink size={12} /></a></li>)}</ul></div>
+                  <ul className="space-y-1">{a.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary underline">{s.label}<ExternalLink size={12} /></a></li>)}</ul></div>
               </div>
             </details>
           </Card>

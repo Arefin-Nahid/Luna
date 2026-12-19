@@ -50,7 +50,7 @@ function ShareCard({ s }: { s: Sharing }) {
       </div>
       <p className="text-sm text-charcoal/65">Nothing is shared until you switch an item on below.</p>
       {ITEMS.map((i) => (
-        <div key={i.key} className="rounded-2xl bg-blush/40 p-4">
+        <div key={i.key} className="rounded-xl bg-blush/40 p-4">
           <div className="flex items-center justify-between gap-3"><div><p className="font-medium">{i.title}</p><p className="text-xs text-charcoal/65">{i.desc}</p></div>
             <Toggle label={i.title} checked={s[i.key]} onChange={(v) => write({ [i.key]: v })} /></div>
           {i.key === 'shareWellness' && s.shareWellness && text('wellnessReminder')}
@@ -107,11 +107,11 @@ export default function Partner() {
         <div className="space-y-5">
           <Card><h2 className="font-display text-xl">Your partner ID</h2>
             <p className="mt-1 text-sm text-charcoal/65">Give this to someone only if you want them to be able to share support information <em>with you</em>.</p>
-            <p className="mt-3 break-all rounded-2xl bg-blush/50 p-3 font-mono text-sm">{uid}</p>
+            <p className="mt-3 break-all rounded-xl bg-blush/50 p-3 font-mono text-sm">{uid}</p>
             <Button variant="soft" className="mt-3" onClick={async () => { await navigator.clipboard.writeText(uid); setCopied(true) }}><Copy size={16} />{copied ? 'Copied' : 'Copy'}</Button></Card>
           <Card><h2 className="font-display text-xl">Shared with you</h2>
             {!withMe.length ? <p className="mt-2 text-sm text-charcoal/65">Nobody is sharing anything with you right now.</p> : withMe.map((s) => (
-              <div key={s.ownerUid} className="mt-3 space-y-2 rounded-2xl bg-lavender/15 p-4 text-sm">
+              <div key={s.ownerUid} className="mt-3 space-y-2 rounded-xl bg-lavender/15 p-4 text-sm">
                 <p className="font-medium">From {s.ownerName || 'your partner'}</p>
                 {s.shareNextPeriod && s.nextPeriodEstimate && <p>Estimated next period: <strong>{formatDate(s.nextPeriodEstimate, { day: 'numeric', month: 'long' })}</strong> (an estimate, not a certainty)</p>}
                 {s.shareWellness && s.wellnessReminder && <p>{s.wellnessReminder}</p>}

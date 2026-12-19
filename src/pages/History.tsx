@@ -4,6 +4,7 @@ import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { newId, removeCycle, saveCycle } from '../data/repo'
+import { PERIOD_ISSUE_TEXT, validatePeriod } from '../engine/validate'
 import { useToday } from '../hooks'
 import { Button, Card, Chip, Empty, Field, inputCls, Modal, Notice, PageHeader } from '../components/ui'
 import { averagePeriodLength, cycleStats, irregularities, periodDurations, sortPeriods, type Flag } from '../engine/cycle'
@@ -39,11 +40,8 @@ export default function History() {
   const save = async () => {
     if (!user || !editing?.startDate) return
     const { startDate, endDate } = editing
-    if (startDate > today) return setErr('A period can’t start in the future. Estimates for upcoming periods appear automatically.')
-    if (endDate && endDate < startDate) return setErr('The end date must be on or after the start date.')
-    if (endDate && endDate > today) return setErr('The end date can’t be in the future.')
-    if (endDate && diffDays(endDate, startDate) > 13) return setErr('A period can be logged for up to 14 days. Please check the dates.')
-    if (cycles.some((c) => c.startDate === startDate && c.id !== editing.id)) return setErr('You already have a period starting on that date.')
+    const issue = validatePeriod({ startDate, endDate: endDate || undefined }, cycles, editing.id, today)
+    if (issue) return setErr(PERIOD_ISSUE_TEXT[issue])
     setBusy(true); setErr('')
     try {
       await saveCycle(user.uid, { id: editing.id ?? newId(user.uid, 'cycles'), startDate, endDate: endDate || undefined, flow: editing.flow, spotting: editing.spotting })

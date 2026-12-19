@@ -49,9 +49,9 @@ export default function Fertility() {
             <h2 className="font-display text-2xl">Cycle variability</h2>
             {stats.count < 2 ? <p className="mt-3 text-sm text-charcoal/65">Variability appears after at least two completed cycles.</p> : (
               <dl className="mt-3 grid grid-cols-3 gap-3 text-center text-sm">
-                <div className="rounded-2xl bg-blush/60 p-3"><dt className="text-xs text-charcoal/60">Average</dt><dd className="font-display text-xl">{stats.mean!.toFixed(1)}</dd></div>
-                <div className="rounded-2xl bg-blush/60 p-3"><dt className="text-xs text-charcoal/60">Range</dt><dd className="font-display text-xl">{stats.min}–{stats.max}</dd></div>
-                <div className="rounded-2xl bg-blush/60 p-3"><dt className="text-xs text-charcoal/60">Std. dev.</dt><dd className="font-display text-xl">{stats.sd!.toFixed(1)}</dd></div>
+                <div className="rounded-xl bg-blush/60 p-3"><dt className="text-xs text-charcoal/60">Average</dt><dd className="font-display text-xl">{stats.mean!.toFixed(1)}</dd></div>
+                <div className="rounded-xl bg-blush/60 p-3"><dt className="text-xs text-charcoal/60">Range</dt><dd className="font-display text-xl">{stats.min}–{stats.max}</dd></div>
+                <div className="rounded-xl bg-blush/60 p-3"><dt className="text-xs text-charcoal/60">Std. dev.</dt><dd className="font-display text-xl">{stats.sd!.toFixed(1)}</dd></div>
               </dl>)}
             <p className="mt-3 text-xs text-charcoal/60">Larger swings make any calendar estimate less certain, which is why Luna widens its ranges.</p>
           </Card>
@@ -60,7 +60,7 @@ export default function Fertility() {
             <h2 className="font-display text-2xl">Past ovulation estimates</h2>
             <p className="mt-1 text-xs text-charcoal/60">Worked out in hindsight from when each next period actually began. Still estimates.</p>
             {!hist.length ? <p className="mt-3 text-sm text-charcoal/65">Appears once you have two logged periods.</p> : (
-              <ul className="mt-3 divide-y divide-blush text-sm">{hist.map((h) => <li key={h.cycleStart} className="flex justify-between py-2"><span>Cycle of {formatDate(h.cycleStart)} ({h.length} days)</span><span>≈ {formatDate(h.ovulation)}</span></li>)}</ul>)}
+              <ul className="mt-3 divide-y divide-line text-sm">{hist.map((h) => <li key={h.cycleStart} className="flex justify-between py-2"><span>Cycle of {formatDate(h.cycleStart)} ({h.length} days)</span><span>≈ {formatDate(h.ovulation)}</span></li>)}</ul>)}
           </Card>
 
           <Card className="md:col-span-2">

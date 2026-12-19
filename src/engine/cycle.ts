@@ -121,6 +121,26 @@ export function predict(
   }
 }
 
+export type ConfidenceReason =
+  | 'few-cycles' | 'using-defaults' | 'variable-cycles' | 'recent-outlier' | 'enough-consistent'
+
+/**
+ * Plain reasons behind the qualitative confidence level, so the UI can explain
+ * itself. No percentages: with a handful of cycles, a number would be invented precision.
+ */
+export function confidenceReasons(periods: PeriodRecord[]): ConfidenceReason[] {
+  const st = cycleStats(periods)
+  const recent = st.lengths.slice(-6)
+  const out: ConfidenceReason[] = []
+  if (recent.length < 2) return ['using-defaults']
+  if (recent.length < 3) out.push('few-cycles')
+  if (recent.length >= 3 && sd(recent) > 3) out.push('variable-cycles')
+  const med = median(recent)
+  if (recent.length >= 3 && Math.abs(recent[recent.length - 1] - med) > 7) out.push('recent-outlier')
+  if (!out.length && recent.length >= 4) out.push('enough-consistent')
+  return out.length ? out : ['few-cycles']
+}
+
 export interface CycleDay {
   cycleDay: number // 1 = first day of bleeding
   phase: Phase

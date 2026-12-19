@@ -62,7 +62,7 @@ export default function Reminders() {
         <Card>
           <h2 className="font-display text-xl">Personal reminders</h2>
           <p className="text-sm text-charcoal/65">Your own words, shown exactly as you write them. Keep them discreet if others might see your screen.</p>
-          <ul className="mt-3 divide-y divide-blush">{notes.map((n) => (
+          <ul className="mt-3 divide-y divide-line">{notes.map((n) => (
             <li key={n.id} className="flex items-center justify-between gap-3 py-3 text-sm"><span>{n.text} <span className="text-charcoal/55">at {n.time}</span></span>
               <span className="flex items-center gap-2"><Toggle label={`Reminder ${n.text}`} checked={n.enabled} onChange={(v) => user && saveReminder(user.uid, { ...n, enabled: v })} />
                 <Button variant="ghost" aria-label="Delete reminder" onClick={() => user && removeReminder(user.uid, n.id)}><Trash2 size={16} /></Button></span></li>))}</ul>

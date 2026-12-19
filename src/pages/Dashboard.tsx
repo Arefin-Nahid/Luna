@@ -38,15 +38,15 @@ export default function Dashboard() {
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {ACTIONS.map((a, i) => (
-          <Link key={a.to} to={a.to} className={`${i === ACTIONS.length - 1 ? 'col-span-2 sm:col-span-1 ' : ''}flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl border border-blush bg-white/80 p-3 text-center text-sm shadow-soft transition hover:bg-blush/60`}>
-            <a.icon className="text-rose" size={22} strokeWidth={1.6} />{a.label}
+          <Link key={a.to} to={a.to} className={`${i === ACTIONS.length - 1 ? 'col-span-2 sm:col-span-1 ' : ''}flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border border-line bg-surface/80 p-3 text-center text-sm shadow-soft transition hover:bg-blush/60`}>
+            <a.icon className="text-primary" size={22} strokeWidth={1.6} />{a.label}
           </Link>
         ))}
       </div>
 
       {!info || !pred ? (
         <Empty title="Let’s begin your first cycle" text="Log the first day of your most recent period and Luna will start estimating from there. Every date will be labelled as an estimate."
-          action={<button onClick={() => nav('/app/history?new=1')} className="min-h-11 rounded-full bg-rose px-6 text-sm font-medium text-white">Log a period</button>} />
+          action={<button onClick={() => nav('/app/history?new=1')} className="min-h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-fg">Log a period</button>} />
       ) : (
         <div className="grid gap-5 lg:grid-cols-5">
           <Card className="lg:col-span-3">

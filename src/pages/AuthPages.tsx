@@ -12,7 +12,7 @@ function Shell({ title, sub, children }: { title: string; sub: string; children:
     <div className="grid min-h-screen place-items-center px-4 py-10">
       <div className="w-full max-w-md">
         <Link to="/" className="mb-6 flex items-center justify-center gap-2"><LunaMark size={34} /><span className="font-display text-2xl">Luna</span></Link>
-        <div className="rounded-3xl border border-blush bg-white/85 p-7 shadow-soft">
+        <div className="rounded-2xl border border-line bg-surface/85 p-7 shadow-soft">
           <h1 className="font-display text-3xl">{title}</h1>
           <p className="mb-5 mt-1 text-sm text-charcoal/65">{sub}</p>
           {children}
@@ -58,7 +58,7 @@ export function Login() {
         <Button className="w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</Button>
         <GoogleButton onError={setErr} />
       </form>
-      <div className="mt-5 flex justify-between text-sm"><Link className="text-rose underline" to="/forgot">Forgot password?</Link><Link className="text-rose underline" to="/register">Create account</Link></div>
+      <div className="mt-5 flex justify-between text-sm"><Link className="text-primary underline" to="/forgot">Forgot password?</Link><Link className="text-primary underline" to="/register">Create account</Link></div>
     </Shell>
   )
 }
@@ -87,7 +87,7 @@ export function Register() {
         <Button className="w-full" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</Button>
         <GoogleButton onError={setErr} />
       </form>
-      <p className="mt-5 text-center text-sm">Already have an account? <Link className="text-rose underline" to="/login">Sign in</Link></p>
+      <p className="mt-5 text-center text-sm">Already have an account? <Link className="text-primary underline" to="/login">Sign in</Link></p>
     </Shell>
   )
 }
@@ -112,7 +112,7 @@ export function Forgot() {
           <Field label="Email"><input className={inputCls} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
           <Button className="w-full" disabled={busy}>{busy ? 'Sending…' : 'Send reset link'}</Button>
         </form>)}
-      <p className="mt-5 text-center text-sm"><Link className="text-rose underline" to="/login">Back to sign in</Link></p>
+      <p className="mt-5 text-center text-sm"><Link className="text-primary underline" to="/login">Back to sign in</Link></p>
     </Shell>
   )
 }
