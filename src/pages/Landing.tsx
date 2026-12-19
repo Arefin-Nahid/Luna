@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ShieldCheck, Sparkles, HeartHandshake, LineChart, Download } from 'lucide-react'
+import { ShieldCheck, Sparkles, HeartHandshake, LineChart } from 'lucide-react'
 import { Button } from '../components/ui'
 import LunaMark from '../components/LunaMark'
 import { MEDICAL_DISCLAIMER } from '../content/labels'
-import { isNativeApp, RELEASES_URL } from '../lib/platform'
+import InstallApp from '../components/InstallApp'
 
 const features = [
   { icon: Sparkles, title: 'Learns your rhythm', text: 'Estimates come from your own cycles, never a fixed 28 days, and always show their uncertainty.' },
@@ -51,11 +51,7 @@ export default function Landing() {
 
       <footer className="shrink-0 px-5 py-3 text-center text-[11px] leading-snug text-charcoal/60 lg:py-[1.5vh]">
         <p className="mx-auto max-w-3xl">{MEDICAL_DISCLAIMER}</p>
-        {!isNativeApp() && (
-          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-rose underline">
-            <Download size={13} />Get the Windows &amp; Android app
-          </a>
-        )}
+        <InstallApp className="mt-1.5 text-xs" />
       </footer>
     </div>
   )

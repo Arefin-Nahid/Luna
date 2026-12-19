@@ -22,14 +22,16 @@ The same code ships as a website, a Windows desktop app (Electron) and an Androi
 **Get the installers from GitHub (recommended):**
 1. Push a version tag: `git tag v1.0.0 && git push origin v1.0.0`
 2. Open the repo's **Actions** tab → *Build Windows installer & Android APK* and wait for the green check (about 10 to 15 minutes).
-3. Downloads appear under **Releases** → `Luna-Setup-1.0.0.exe` (Windows installer, with Start-menu and **desktop shortcut**) and `Luna.apk` (Android).
+3. Downloads appear under **Releases** → `Luna-Setup.exe` (Windows installer, with Start-menu and **desktop shortcut**) and `Luna.apk` (Android). The website's install links always point at the newest release.
    You can also run the workflow manually (Actions → Run workflow) and download the files from the run's *Artifacts*.
 4. Android: copy `Luna.apk` to the phone, open it, and allow "install unknown apps" for your browser/file manager when asked (it is a debug-signed APK for sideloading; Play Store publishing needs your own signing key).
+
+**Install straight from the website (phones):** open the site in Chrome on Android and tap **Install Luna on this device** (or Chrome menu → *Install app*). It is added to the home screen like a normal app, with the Luna icon, and updates itself whenever you redeploy. On iPhone use Safari → Share → *Add to Home Screen*. This needs no release or APK.
 
 **Or build on your own computer:**
 ```bash
 npm install
-npm run electron:win      # Windows only -> release/Luna-Setup-<version>.exe
+npm run electron:win      # Windows only -> release/Luna-Setup.exe
 npm run electron:start    # try the desktop app without packaging
 npm run android:sync && npm run android:open    # opens Android Studio (JDK 21 + Android SDK needed) -> Build > Build APK
 ```

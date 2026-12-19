@@ -32,7 +32,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Luna-Windows-Installer
-          path: release/Luna-Setup-*.exe
+          path: release/Luna-Setup.exe
           if-no-files-found: error
 
   android:

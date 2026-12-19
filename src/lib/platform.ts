@@ -4,5 +4,7 @@ export const isNativeApp = (): boolean => {
   return !!w.luna?.isDesktop || !!w.Capacitor?.isNativePlatform?.() || location.protocol === 'file:'
 }
 
-/** Where installers are published (GitHub Releases of this repo). */
-export const RELEASES_URL = 'https://github.com/arefin-nahid/Luna/releases/latest'
+const RELEASES = 'https://github.com/arefin-nahid/Luna/releases/latest'
+/** Always the newest published release (file names are fixed by the release workflow). */
+export const APK_URL = `${RELEASES}/download/Luna.apk`
+export const WINDOWS_URL = `${RELEASES}/download/Luna-Setup.exe`

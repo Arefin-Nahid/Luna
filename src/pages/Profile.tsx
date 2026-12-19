@@ -4,6 +4,7 @@ import { LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { savePrefs, saveProfile } from '../data/repo'
+import InstallApp from '../components/InstallApp'
 import { Button, Card, Chip, Field, inputCls, Notice, PageHeader, Toggle } from '../components/ui'
 import type { Lang, Regularity } from '../types'
 
@@ -54,6 +55,7 @@ export default function Profile() {
               <Toggle label="Welcome screen" checked={prefs.welcomeScreen} onChange={(v) => user && savePrefs(user.uid, { ...prefs, welcomeScreen: v })} /></div>
             <div><p className="mb-2 font-medium">Notification language</p><div className="flex gap-2"><Chip active={prefs.language === 'en'} onClick={() => setLang('en')}>English</Chip><Chip active={prefs.language === 'bn'} onClick={() => setLang('bn')}>বাংলা</Chip></div></div>
           </Card>
+          <Card><p className="mb-2 font-medium">Get the Luna app</p><InstallApp className="!justify-start text-sm" /></Card>
           <Card><p className="text-sm text-charcoal/65">Signed in as <strong>{user?.email}</strong></p>
             <Button variant="soft" className="mt-3" onClick={async () => { await logout(); nav('/') }}><LogOut size={16} />Sign out</Button></Card>
         </div>

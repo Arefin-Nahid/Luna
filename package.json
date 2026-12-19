@@ -89,6 +89,6 @@
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true
     },
-    "artifactName": "Luna-Setup-${version}.exe"
+    "artifactName": "Luna-Setup.exe"
   }
 }
